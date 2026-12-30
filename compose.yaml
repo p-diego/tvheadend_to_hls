@@ -6,6 +6,9 @@ services:
     # Forwards the entire .env file (including any top_channels_<name> entries).
     env_file:
       - .env
+    # The live video goes here, not in Docker's own disk (docker.img on Unraid).
+    volumes:
+      - ./hls:/tmp/tvhtohls/hls
     # GPU passthrough for VAAPI (Intel/AMD). The Python side auto-detects
     # /dev/dri/renderD128 and uses it when available. Hosts without /dev/dri
     # must delete the next two stanzas (devices + group_add) before `up`.

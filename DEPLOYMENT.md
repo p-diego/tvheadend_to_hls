@@ -103,10 +103,10 @@ for CPU-only):
 - `/dev/dri` → `/dev/dri` (read/write)
 
 Storage: the container writes HLS segments to `/tmp/tvhtohls/hls` inside the
-container. A small in-memory volume is enough — these files turn over every
-few seconds. If TrueNAS's Custom App UI requires a host path, pick a
-short-lived directory like `/mnt/tank/apps/tvhtohls/hls` (or use a `tmpfs`
-mount in the YAML).
+container, and keeps the last 10 minutes of each running channel (about 400 MB
+with two variants at 1.8 and 3 Mbit/s). `compose.yaml` maps it to `./hls`. If
+TrueNAS's Custom App UI requires a host path, pick a short-lived directory like
+`/mnt/tank/apps/tvhtohls/hls` (or use a `tmpfs` mount in the YAML).
 
 Container's HTTP service runs on port 80, so once the External port is
 mapped, open `http://<truenas>:<external_port>/` in a browser.

@@ -127,9 +127,10 @@ def _hls_tail(channel, var_stream_map):
         "-hls_flags", "delete_segments+independent_segments",
         "-hls_segment_filename",
         config["hls_local_path"] + "/" + channel.hls_uuid + "_%v_%02d.ts",
-        "-hls_list_size", "10",
+        # Keep the last 10 minutes. Do not add "-hls_playlist_type event": it
+        # ignores this limit and keeps every segment until the stream stops.
+        "-hls_list_size", str(round(600 / float(config["segment_len"]))),
         "-hls_time", str(config["segment_len"]),
-        "-hls_playlist_type", "event",
         "-master_pl_name", channel.hls_uuid + ".m3u8",
         "-var_stream_map", var_stream_map,
         channel.m3u8_file + "+%v",
